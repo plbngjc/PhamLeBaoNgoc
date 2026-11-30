@@ -1,0 +1,38 @@
+﻿@model _31241027164_PhamLeBaoNgoc.Models.Movie
+
+@{
+    ViewData["Title"] = "Xóa phim";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+    var back = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Action("List");
+}
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a href="@back">← Quay lại</a></div>
+        <h1>Xóa phim</h1>
+    </div>
+</div>
+
+<div class="detail-card confirm-box">
+    <img class="detail-poster" src="@(Model.PicturePath ?? "/images/no-image.jpg")" alt="Poster @Model.Title" />
+    <div>
+        <p class="warn">Bạn có chắc muốn xóa phim này? Thao tác không thể hoàn tác.</p>
+        <h2 class="detail-title">@Model.Title</h2>
+        <dl class="detail-list">
+            <dt>Thể loại</dt>
+            <dd>@(Model.GenreObj?.Name ?? "—")</dd>
+            <dt>@Html.DisplayNameFor(m => m.ReleaseDate)</dt>
+            <dd>@Model.ReleaseDate.ToString("dd/MM/yyyy")</dd>
+            <dt>@Html.DisplayNameFor(m => m.Price)</dt>
+            <dd>@Model.Price.ToString("N0")</dd>
+            <dt>@Html.DisplayNameFor(m => m.Rated)</dt>
+            <dd>★ @Model.Rated.ToString("0.#")</dd>
+        </dl>
+        <form asp-action="Delete" class="detail-actions">
+            <input type="hidden" asp-for="ID" />
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+            <input type="submit" value="Xóa phim" class="btn btn-danger" />
+            <a class="btn-back" href="@back">Hủy</a>
+        </form>
+    </div>
+</div>

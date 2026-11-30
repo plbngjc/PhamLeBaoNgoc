@@ -1,0 +1,40 @@
+﻿@model _31241027164_PhamLeBaoNgoc.Models.Genre
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a asp-action="Index">← Quay lại danh sách</a></div>
+    </div>
+</div>
+
+<div class="detail-card single">
+    <div>
+        <div class="eyebrow">Chi tiết thể loại</div>
+        <h1 class="detail-title">@Model.Name</h1>
+
+        @if (Model.Movies != null && Model.Movies.Any())
+        {
+            <p class="text-secondary mb-2">@Model.Movies.Count phim thuộc thể loại này:</p>
+            <ul class="list-unstyled mb-4">
+                @foreach (var m in Model.Movies)
+                {
+                    <li class="mb-1">
+                        <a asp-controller="Movies" asp-action="Details" asp-route-id="@m.ID">@m.Title</a>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-secondary mb-4">Chưa có phim nào thuộc thể loại này.</p>
+        }
+
+        <div class="detail-actions">
+            <a class="btn-act btn-edit" asp-action="Edit" asp-route-id="@Model.ID">Sửa</a>
+            <a class="btn-act btn-del" asp-action="Delete" asp-route-id="@Model.ID">Xóa</a>
+        </div>
+    </div>
+</div>

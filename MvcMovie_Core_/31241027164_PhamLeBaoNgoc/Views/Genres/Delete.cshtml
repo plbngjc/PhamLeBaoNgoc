@@ -1,0 +1,24 @@
+﻿@model _31241027164_PhamLeBaoNgoc.Models.Genre
+
+@{
+    ViewData["Title"] = "Xóa thể loại";
+}
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a asp-action="Index">← Quay lại danh sách</a></div>
+        <h1>Xóa thể loại</h1>
+    </div>
+</div>
+
+<div class="detail-card single confirm-box">
+    <div>
+        <p class="warn">Bạn có chắc muốn xóa thể loại này?</p>
+        <h2 class="detail-title">@Model.Name</h2>
+        <form asp-action="Delete" class="detail-actions">
+            <input type="hidden" asp-for="ID" />
+            <input type="submit" value="Xóa thể loại" class="btn btn-danger" />
+            <a class="btn-back" asp-action="Index">Hủy</a>
+        </form>
+    </div>
+</div>

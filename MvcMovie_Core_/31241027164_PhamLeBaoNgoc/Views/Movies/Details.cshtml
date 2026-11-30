@@ -1,0 +1,43 @@
+﻿@model _31241027164_PhamLeBaoNgoc.Models.Movie
+
+@{
+    ViewData["Title"] = Model.Title;
+    var returnUrl = ViewData["ReturnUrl"] as string;
+    var back = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Action("List");
+}
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a href="@back">← Quay lại</a></div>
+    </div>
+</div>
+
+<div class="detail-card">
+    <img class="detail-poster" src="@(Model.PicturePath ?? "/images/no-image.jpg")" alt="Poster @Model.Title" />
+    <div>
+        <div class="eyebrow">Chi tiết phim</div>
+        <h1 class="detail-title">@Model.Title</h1>
+        <dl class="detail-list">
+            <dt>Thể loại</dt>
+            <dd>@(Model.GenreObj?.Name ?? "—")</dd>
+            @if (!string.IsNullOrWhiteSpace(Model.Genre))
+            {
+                <dt>Thể loại (ghi chú)</dt>
+                <dd>@Model.Genre</dd>
+            }
+            <dt>@Html.DisplayNameFor(m => m.ReleaseDate)</dt>
+            <dd>@Model.ReleaseDate.ToString("dd/MM/yyyy")</dd>
+            <dt>@Html.DisplayNameFor(m => m.Rated)</dt>
+            <dd>★ @Model.Rated.ToString("0.#") / 5</dd>
+            <dt>@Html.DisplayNameFor(m => m.Price)</dt>
+            <dd>@Model.Price.ToString("N0")</dd>
+            <dt>@Html.DisplayNameFor(m => m.Summary)</dt>
+            <dd>@Model.Summary</dd>
+        </dl>
+        <div class="detail-actions">
+            <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@Model.ID">Mua</a>
+            <a class="btn-act btn-edit" asp-action="Edit" asp-route-id="@Model.ID" asp-route-returnUrl="@back">Sửa</a>
+            <a class="btn-act btn-del" asp-action="Delete" asp-route-id="@Model.ID" asp-route-returnUrl="@back">Xóa</a>
+        </div>
+    </div>
+</div>

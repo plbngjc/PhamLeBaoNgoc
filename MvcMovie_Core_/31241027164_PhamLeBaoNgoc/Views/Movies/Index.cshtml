@@ -1,0 +1,52 @@
+﻿@model IEnumerable<_31241027164_PhamLeBaoNgoc.Models.Movie>
+
+@{
+    ViewData["Title"] = "Phim đang chiếu";
+    var backUrl = Url.Action("Index", "Movies");
+}
+
+<div class="movie-toolbar">
+    <span class="movie-count">@Model.Count() phim</span>
+    <a class="btn btn-outline-primary btn-sm" asp-action="Create" asp-route-returnUrl="@backUrl">＋ Thêm phim</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">Chưa có phim nào. Hãy bấm “Thêm phim” để tạo phim đầu tiên.</div>
+}
+else
+{
+    <div class="row grid-demo">
+        @foreach (var item in Model)
+        {
+            <div class="col-sm-6 col-lg-4 col-xl-3 mb-4">
+                <article class="movie-card">
+                    <a class="movie-poster" asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@backUrl">
+                        <img src="@(item.PicturePath ?? "/images/no-image.jpg")" alt="Poster @item.Title" loading="lazy" />
+                        <span class="movie-rated">★ @item.Rated.ToString("0.#")</span>
+                    </a>
+                    <div class="movie-body">
+                        @if (item.GenreObj != null)
+                        {
+                            <span class="movie-genre">@item.GenreObj.Name</span>
+                        }
+                        <h3 class="movie-title">
+                            <a asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@backUrl">@item.Title</a>
+                        </h3>
+                        <p class="movie-summary">@item.Summary</p>
+                        <div class="movie-meta">
+                            <span>@item.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                            <span class="movie-price">@item.Price.ToString("N0")</span>
+                        </div>
+                        <div class="movie-actions">
+                            <a class="btn btn-primary btn-buy" asp-action="AddToCart" asp-route-id="@item.ID">Mua</a>
+                            <a class="btn-act btn-view" asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@backUrl">Xem</a>
+                            <a class="btn-act btn-edit" asp-action="Edit" asp-route-id="@item.ID" asp-route-returnUrl="@backUrl">Sửa</a>
+                            <a class="btn-act btn-del" asp-action="Delete" asp-route-id="@item.ID" asp-route-returnUrl="@backUrl">Xóa</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}

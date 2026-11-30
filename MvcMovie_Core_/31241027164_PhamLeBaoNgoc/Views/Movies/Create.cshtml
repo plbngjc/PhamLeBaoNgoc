@@ -1,0 +1,75 @@
+﻿@model _31241027164_PhamLeBaoNgoc.Models.Movie
+
+@{
+    ViewData["Title"] = "Thêm phim";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+    var back = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Action("List");
+}
+
+<div class="page-head">
+    <div>
+        <div class="crumb"><a href="@back">← Quay lại</a></div>
+        <h1>Thêm phim</h1>
+    </div>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create" enctype="multipart/form-data">
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Summary" class="form-label"></label>
+            <input asp-for="Summary" class="form-control" />
+            <span asp-validation-for="Summary" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="ReleaseDate" class="form-label"></label>
+                <input asp-for="ReleaseDate" class="form-control" />
+                <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Genre" class="form-label"></label>
+                <input asp-for="Genre" class="form-control" />
+                <span asp-validation-for="Genre" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="GenreID" class="form-label"></label>
+            <select asp-for="GenreID" class="form-select" asp-items="ViewBag.GenreID"></select>
+            <span asp-validation-for="GenreID" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Price" class="form-label"></label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Rated" class="form-label"></label>
+                <input asp-for="Rated" class="form-control" />
+                <span asp-validation-for="Rated" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mb-4">
+            <label asp-for="PictureUpload" class="form-label"></label>
+            <input asp-for="PictureUpload" type="file" class="form-control" />
+            <span asp-validation-for="PictureUpload" class="text-danger"></span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <input type="submit" value="Tạo phim" class="btn btn-primary" />
+            <a class="btn-back" href="@back">Hủy</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

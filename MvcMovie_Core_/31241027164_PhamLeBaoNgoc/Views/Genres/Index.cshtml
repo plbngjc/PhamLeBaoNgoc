@@ -1,0 +1,47 @@
+﻿@model IEnumerable<_31241027164_PhamLeBaoNgoc.Models.Genre>
+
+@{
+    ViewData["Title"] = "Genres";
+}
+
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Danh mục</div>
+        <h1>Genres</h1>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">＋ Thêm thể loại</a>
+</div>
+
+<div class="admin-panel">
+    <div class="table-responsive">
+        <table class="table table-hover admin-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>@Html.DisplayNameFor(m => m.Name)</th>
+                    <th>Số phim</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="id-col">@item.ID</td>
+                        <td>
+                            <a class="row-title" asp-action="Details" asp-route-id="@item.ID">@item.Name</a>
+                        </td>
+                        <td><span class="pill">@(item.Movies?.Count ?? 0) phim</span></td>
+                        <td>
+                            <div class="row-actions">
+                                <a class="btn-act btn-view" asp-action="Details" asp-route-id="@item.ID">Xem</a>
+                                <a class="btn-act btn-edit" asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                                <a class="btn-act btn-del" asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
